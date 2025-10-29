@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS praktikum web</title>
+   <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 30px;
+    }
+
+    h1 {
+      text-transform: uppercase;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select {
+      margin-bottom: 10px;
+      padding: 5px;
+      width: 200px;
+    }
+
+    button {
+      padding: 6px 12px;
+      background-color: #234224;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #243024;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 60%;
+      margin-top: 30px;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #181b18;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome</h1>
+  <h3>Input Data</h3>
+
+  <form id="formMahasiswa">
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama" placeholder="Masukkan nama" required>
+
+    <label>NIM</label>
+    <input type="text" id="nim" placeholder="Masukkan NIM" required>
+
+    <label>Semester</label>
+    <input type="number" id="semester" min="1" max="14" required>
+
+    <label>Program Studi</label>
+    <select id="prodi" required>
+      <option value="">-- PILIH --</option>
+      <option value="Informatika">Informatika</option>
+      <option value="Sistem Informasi">kedokteran</option>
+      <option value="Teknologi Informasi">sastra inggris</option>
+    </select>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <table id="tabelData">
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>NIM</th>
+        <th>Semester</th>
+        <th>Program Studi</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <script>
+    document.getElementById("formMahasiswa").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Ambil nilai dari input
+      let nama = document.getElementById("nama").value;
+      let nim = document.getElementById("nim").value;
+      let semester = document.getElementById("semester").value;
+      let prodi = document.getElementById("prodi").value;
+
+      // Buat baris baru di tabel
+      let tabel = document.getElementById("tabelData").getElementsByTagName('tbody')[0];
+      let barisBaru = tabel.insertRow();
+
+      barisBaru.insertCell(0).innerText = nama;
+      barisBaru.insertCell(1).innerText = nim;
+      barisBaru.insertCell(2).innerText = semester;
+      barisBaru.insertCell(3).innerText = prodi;
+
+      // Reset form setelah submit
+      document.getElementById("formMahasiswa").reset();
+    });
+  </script>
+</body>
+</html>
+
